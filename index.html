@@ -41,7 +41,11 @@
     .button:hover{transform:translateY(-2px);background:#493748}
     .button.secondary{background:transparent;color:var(--plum)}
     .button.secondary:hover{background:var(--white)}
-    .hero-art{min-height:390px;display:grid;place-items:center;position:relative}
+    .hero-art{min-height:440px;display:grid;place-items:center;position:relative}
+    .portrait-frame{width:min(360px,100%);height:440px;position:relative;padding:12px;border:1px solid var(--line);background:var(--white);box-shadow:var(--shadow);transform:rotate(1.2deg)}
+    .portrait-frame:before{content:"";position:absolute;inset:22px -12px -12px 22px;border:1px solid rgba(185,155,107,.65);z-index:-1}
+    .portrait-frame img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 48%}
+    .portrait-label{position:absolute;left:-18px;bottom:28px;background:var(--plum);color:#fffdfa;padding:11px 16px;font:italic 1rem var(--serif);box-shadow:var(--shadow)}
     .orbit{width:min(340px,100%);aspect-ratio:1;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;position:relative}
     .orbit:before,.orbit:after{content:"";position:absolute;border:1px solid var(--line);border-radius:50%}
     .orbit:before{inset:24px}.orbit:after{inset:52px;border-color:rgba(185,155,107,.55)}
@@ -93,7 +97,7 @@
       .shell{width:min(100% - 34px,620px)}.nav-wrap{min-height:68px}.menu-toggle{display:inline-block}
       nav{display:none;position:absolute;top:68px;left:0;right:0;padding:18px 24px 22px;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:13px}
       nav.open{display:flex}.hero{min-height:auto;grid-template-columns:1fr;gap:20px;padding:64px 0 50px}
-      .hero-art{min-height:290px}.orbit{width:260px}.monogram{width:130px;height:130px;font-size:3.2rem}
+      .hero-art{min-height:340px}.portrait-frame{width:min(290px,82%);height:340px}.portrait-label{left:-8px;bottom:20px}
       .art-caption{right:4%;bottom:0}section{padding:60px 0}.about-grid{grid-template-columns:1fr;gap:10px}
       .education-card,.goal{grid-template-columns:1fr;gap:20px}.interest-grid{grid-template-columns:repeat(2,1fr)}
       .experience-card{grid-template-columns:42px 1fr;padding:20px;gap:12px}
@@ -121,13 +125,13 @@
         <p class="eyebrow">Kişisel Portfolyo / 2026</p>
         <h1>Merhaba,<br><span>ben Melikenur</span><br>Altun.</h1>
         <div class="hero-rule"></div>
-        <p class="hero-copy">İnsanları tanımayı, çocuklarla vakit geçirmeyi ve yeni deneyimler kazanmayı seven bir Sosyal Hizmet öğrencisiyim.</p>
+        <p class="hero-copy">Sosyal hizmete, sahne sanatlarına ve insanlarla gerçek bağlar kurmaya ilgi duyan; öğrenmeye ve üretmeye açık bir üniversite öğrencisiyim.</p>
         <div class="hero-actions"><a class="button" href="#hakkimda">Beni Tanıyın</a><a class="button secondary" href="#deneyimler">Deneyimlerimi Görün</a></div>
       </div>
-      <div class="hero-art" aria-label="Melikenur Altun baş harfleri"><div class="orbit"><div class="monogram">M A</div></div><div class="art-caption">SOSYAL HİZMET &nbsp;•&nbsp; ÇOCUKLAR<br>TİYATRO &nbsp;•&nbsp; GÖNÜLLÜLÜK</div></div>
+      <div class="hero-art"><div class="portrait-frame"><img src="IMG_3769.webp" alt="Melikenur Altun portre fotoğrafı"><div class="portrait-label">İnsanlara dokunan bir yolculuk</div></div></div>
     </section>
     <section id="hakkimda">
-      <div class="about-grid"><div class="side-label">01 / KISACA BEN</div><div><div class="section-head"><h2>Hakkımda</h2></div><div class="paper-card"><p>İnsanlarla iletişim kurmayı, farklı hayat hikâyelerini dinlemeyi ve ihtiyaçları anlamaya çalışmayı önemsiyorum. Sosyal Hizmet alanında eğitim alırken hem akademik bilgilerimi geliştirmeye hem de sahada yeni deneyimler kazanmaya istekliyim. Sorumluluk almayı, ekip içinde çalışmayı ve kendimi yeni alanlarda denemeyi seviyorum.</p></div></div></div>
+      <div class="about-grid"><div class="side-label">01 / KISACA BEN</div><div><div class="section-head"><h2>Hakkımda</h2></div><div class="paper-card"><p>Kendimi sosyal, yardımsever ve yaratıcı biri olarak tanımlıyorum. İnsanlarla iletişim kurmayı, farklı hayat hikâyelerini dinlemeyi ve bir insanın hayatında olumlu bir değişime katkı sağlamayı önemsiyorum. Sosyal Hizmet bölümünü seçmemde, küçük bir desteğin bile bir insanın hayatında güzel bir gelişime dönüşebileceğini görme isteğim etkili oldu. Masa başında kalmaktan çok sahada olmayı; gözlemlemeyi, insanlarla birebir iletişim kurmayı ve aktif çalışmayı seviyorum. Tiyatro ise kendimi özgürce ifade ettiğim, sahneye çıktığımda çekingenliğimin yerini başka bir enerjiye bıraktığı özel bir alan. Sosyal Hizmet alanında mesleki olarak ilerlerken oyunculuk ve tiyatro alanında da profesyonel anlamda gelişmeyi hedefliyorum. Benim için başarı; yaptığım işte mutlu olmak, insanlara fayda sağlamak ve her şeyden önce iyi bir insan olarak kalabilmek.</p></div></div></div>
     </section>
     <section id="egitim">
       <div class="section-head"><p class="section-kicker">02 / ÖĞRENİM HAYATIM</p><h2>Eğitim</h2></div>
@@ -137,9 +141,10 @@
     <section id="deneyimler">
       <div class="section-head"><p class="section-kicker">03 / DENEYİMLERİM</p><h2>İlgi duyduğum<br>ve içinde olduğum alanlar</h2></div>
       <div class="experience-list">
-        <article class="experience-card"><div class="experience-number">01</div><div><h3>Çocuklarla etkinlik ve tiyatro</h3><p>Çocuk tiyatrosu, animasyon ve palyaçoluk etkinliklerinde yer aldım. Yüz boyama ve çocuklarla iletişim kurma gibi etkinliklerde deneyim kazandım.</p></div></article>
-        <article class="experience-card"><div class="experience-number">02</div><div><h3>Gönüllülük ve sosyal sorumluluk</h3><p>Topluma katkı sunan çalışmalara ilgi duyuyorum. Gönüllülük faaliyetlerinde yer almayı ve ihtiyaç sahibi insanlara destek olmayı değerli buluyorum.</p></div></article>
-        <article class="experience-card"><div class="experience-number">03</div><div><h3>İletişim ve ekip çalışması</h3><p>İletişim kurma, ekip içinde uyum sağlama ve farklı ortamlara adapte olma becerilerimi geliştirmeye önem veriyorum.</p></div></article>
+        <article class="experience-card"><div class="experience-number">01</div><div><span class="info-label">LİDERLİK & ORGANİZASYON</span><h3>TÜGVA Bağcılar Lise</h3><p>Medya koordinatörlüğü ve teşkilat koordinatörlüğü görevlerinde bulundum. Yaklaşık 90 gencin sorumluluğunu üstlenerek gençlere yönelik etkinliklerin planlanması ve yürütülmesinde görev aldım. Kamp faaliyetlerinde liderlik sorumluluğu üstlendim.</p></div></article>
+        <article class="experience-card"><div class="experience-number">02</div><div><span class="info-label">GÖNÜLLÜLÜK & TOPLUMSAL KATKI</span><h3>Genç Kızılay Bağcılar</h3><p>Kan bağışı farkındalık çalışmalarında gönüllü olarak görev aldım. İnsanları kan bağışı çadırına davet ederek kan bağışının önemini anlattım ve bağış sürecine katılımı teşvik ettim.</p></div></article>
+        <article class="experience-card"><div class="experience-number">03</div><div><span class="info-label">SANAT & SAHNE</span><h3>Tiyatro ve oyunculuk</h3><p>Farklı tiyatro oyunlarında ve çocuk tiyatrosu gösterilerinde oyuncu olarak yer aldım. Farklı karakterleri canlandırarak sahne deneyimi, beden dili ve kendini ifade etme becerilerimi geliştirdim.</p></div></article>
+        <article class="experience-card"><div class="experience-number">04</div><div><span class="info-label">ÇOCUKLARLA ETKİNLİK</span><h3>Animasyon ve palyaçoluk</h3><p>Çocuklara yönelik etkinliklerde animatörlük ve palyaçoluk yaptım. Yüz boyama ve oyun temelli etkinliklerle çocuklarla iletişim kurduğum, onların eğlenceli ve güvenli vakit geçirmelerine katkı sunduğum çalışmalar gerçekleştirdim.</p></div></article>
       </div>
     </section>
   </div>
@@ -161,7 +166,7 @@
     </section>
     <section id="hedefler">
       <div class="section-head"><p class="section-kicker">06 / HEDEFLERİM</p><h2>Kendimi geliştirmeye<br>devam etmek</h2></div>
-      <div class="goal"><p>Eğitimim boyunca öğrendiklerimi gerçek yaşam deneyimleriyle birleştirmek, çocuklarla ve farklı ihtiyaçları olan bireylerle çalışabileceğim alanlarda kendimi geliştirmek istiyorum. Yeni şeyler öğrenmeye, sorumluluk almaya ve faydalı işler üretmeye açığım.</p><blockquote>“İnsanlara dokunan küçük bir katkının bile değerli olduğuna inanıyorum.”</blockquote></div>
+      <div class="goal"><p>Gelecekte başarılı, sahada aktif çalışan ve insanların hayatına olumlu katkı sunan bir sosyal hizmet uzmanı olmayı hedefliyorum. Bunun yanında tiyatro ve oyunculuk alanında da kendimi profesyonel olarak geliştirmek istiyorum. İki alanda da üretmeye, öğrenmeye ve yeni deneyimler kazanmaya devam ederken en önemli hedefim iyi bir insan olarak kalabilmek.</p><blockquote>“İnsanlara dokunan küçük bir katkının bile değerli olduğuna inanıyorum.”</blockquote></div>
     </section>
   </div>
 </main>
