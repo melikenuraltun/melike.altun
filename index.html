@@ -3,532 +3,181 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Melikenur Altun'un kişisel portfolyo ve tanıtım sayfası.">
-  <meta name="theme-color" content="#f7f4ee">
+  <meta name="description" content="Melikenur Altun'un sosyal hizmet, tiyatro ve çocuklarla etkinlik deneyimlerini içeren kişisel portfolyosu.">
+  <meta name="theme-color" content="#f7f4ef">
   <title>Melikenur Altun | Kişisel Portfolyo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --paper: #f7f4ee;
-      --white: #fffefc;
-      --ink: #29252d;
-      --plum: #514052;
-      --sage: #89958a;
-      --gold: #b79b6a;
-      --muted: #77716f;
-      --line: #ded7cc;
-      --soft: #eeebe3;
-      --shadow: 0 18px 55px rgba(48, 39, 48, .07);
-      --serif: Georgia, "Times New Roman", serif;
-      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --paper:#f7f4ef; --white:#fffdfa; --ink:#302a31; --plum:#60475e;
+      --sage:#879589; --gold:#b99b6b; --muted:#777078; --line:#e5ddd3;
+      --soft:#eee9e2; --shadow:0 18px 50px rgba(48,37,47,.07);
+      --serif:"Playfair Display",Georgia,serif;
+      --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
     }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    .shell{width:min(1120px,calc(100% - 48px));margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(247,244,239,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(229,221,211,.85)}
+    .nav-wrap{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--plum);font-size:.76rem;font-weight:700;letter-spacing:.12em;line-height:1.45}
+    .brand-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);background:var(--white);font:1.1rem var(--serif);letter-spacing:0;border-radius:50%}
+    nav{display:flex;align-items:center;gap:24px}
+    nav a{text-decoration:none;color:var(--muted);font-size:.86rem;transition:color .2s}
+    nav a:hover,nav a:focus-visible{color:var(--plum)}
+    .menu-toggle{display:none;border:1px solid var(--line);background:var(--white);color:var(--plum);padding:9px 13px;border-radius:3px;font:inherit}
+    .hero{min-height:610px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:55px;padding:76px 0 82px}
+    .eyebrow,.section-kicker{margin:0 0 16px;color:var(--gold);font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+    h1{margin:0;font:600 clamp(3.3rem,7vw,6.1rem)/.99 var(--serif);letter-spacing:-.055em}
+    h1 span{color:var(--sage);font-style:italic}
+    .hero-rule{width:66px;height:2px;background:var(--gold);margin:28px 0 22px}
+    .hero-copy{max-width:560px;color:var(--muted);font-size:1.08rem}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;background:var(--plum);color:white;text-decoration:none;font-size:.86rem;font-weight:600;border:1px solid var(--plum);transition:transform .2s,background .2s}
+    .button:hover{transform:translateY(-2px);background:#493748}
+    .button.secondary{background:transparent;color:var(--plum)}
+    .button.secondary:hover{background:var(--white)}
+    .hero-art{min-height:390px;display:grid;place-items:center;position:relative}
+    .orbit{width:min(340px,100%);aspect-ratio:1;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;position:relative}
+    .orbit:before,.orbit:after{content:"";position:absolute;border:1px solid var(--line);border-radius:50%}
+    .orbit:before{inset:24px}.orbit:after{inset:52px;border-color:rgba(185,155,107,.55)}
+    .monogram{width:164px;height:164px;display:grid;place-items:center;border-radius:50%;background:var(--soft);color:var(--plum);font:4rem var(--serif);position:relative;z-index:1;box-shadow:var(--shadow)}
+    .art-caption{position:absolute;bottom:5px;right:0;color:var(--sage);font-size:.67rem;font-weight:700;letter-spacing:.15em;text-align:right}
+    section{padding:78px 0}
+    .section-head{max-width:700px;margin-bottom:30px}
+    .section-head h2{margin:0;color:var(--ink);font:600 clamp(2.2rem,4.5vw,3.35rem)/1.1 var(--serif);letter-spacing:-.035em}
+    .section-intro{max-width:650px;color:var(--muted);margin:15px 0 0}
+    .about-grid{display:grid;grid-template-columns:.34fr 1fr;gap:32px;align-items:start}
+    .side-label{padding-top:15px;color:var(--sage);font-size:.7rem;letter-spacing:.16em;font-weight:700}
+    .paper-card{background:var(--white);border:1px solid var(--line);padding:clamp(25px,4vw,44px);box-shadow:var(--shadow)}
+    .paper-card p{margin:0;color:var(--muted)}
+    .education-card{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+    .info-label{display:block;color:var(--sage);font-size:.66rem;font-weight:700;letter-spacing:.15em;margin-bottom:8px}
+    .education-card h3,.experience-card h3{color:var(--plum);font:600 1.12rem/1.35 var(--serif);margin:0 0 7px}
+    .education-card p,.experience-card p{color:var(--muted);margin:0}
+    .experience-list{display:grid;gap:13px}
+    .experience-card{display:grid;grid-template-columns:58px 1fr;gap:18px;background:var(--white);border:1px solid var(--line);padding:25px 28px;box-shadow:var(--shadow);transition:transform .2s}
+    .experience-card:hover{transform:translateY(-3px)}
+    .experience-number{color:var(--gold);font:1.8rem var(--serif);line-height:1.2}
+    .gallery-section{background:#f0ece5;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .gallery-top{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}
+    .gallery-top .section-head{margin:0}
+    .gallery-note{max-width:300px;color:var(--muted);font-size:.86rem;margin:0 0 4px}
+    .gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .gallery-item{min-width:0;background:var(--white);border:1px solid var(--line);box-shadow:0 10px 30px rgba(48,37,47,.05);overflow:hidden}
+    .photo-frame{height:290px;background:#e7e1d9;display:grid;place-items:center;overflow:hidden}
+    .photo-frame img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .35s}
+    .gallery-item:hover .photo-frame img{transform:scale(1.025)}
+    .gallery-caption{padding:17px 17px 19px}
+    .gallery-caption span{color:var(--gold);font-size:.62rem;font-weight:700;letter-spacing:.15em}
+    .gallery-caption h3{margin:5px 0 0;color:var(--plum);font:600 1.02rem var(--serif)}
+    .interest-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+    .interest{min-height:78px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;background:var(--white);border:1px solid var(--line);color:var(--plum);font-size:.88rem;transition:transform .2s,border-color .2s}
+    .interest:hover{transform:translateY(-3px);border-color:var(--gold)}
+    .goal{background:#eeebe4;border:1px solid var(--line);padding:clamp(26px,5vw,50px);display:grid;grid-template-columns:1.15fr .85fr;gap:38px;align-items:center}
+    .goal p{color:var(--muted);margin:0}
+    .goal blockquote{margin:0;color:var(--plum);font:italic clamp(1.35rem,2.4vw,1.9rem)/1.4 var(--serif)}
+    footer{padding:28px 0 34px;border-top:1px solid var(--line);color:var(--muted);font-size:.75rem;letter-spacing:.05em}
+    .footer-inner{display:flex;justify-content:space-between;gap:18px}
+    .lightbox{position:fixed;inset:0;z-index:50;background:rgba(28,23,29,.9);display:none;align-items:center;justify-content:center;padding:24px}
+    .lightbox.open{display:flex}
+    .lightbox img{max-width:min(92vw,1000px);max-height:84vh;object-fit:contain;box-shadow:0 15px 60px rgba(0,0,0,.3)}
+    .lightbox button{position:absolute;top:18px;right:22px;border:1px solid rgba(255,255,255,.5);background:transparent;color:white;font-size:1.5rem;width:42px;height:42px;cursor:pointer}
+    .gallery-item button{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:zoom-in}
+    @media(max-width:900px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-frame{height:320px}}
+    @media(max-width:760px){
+      .shell{width:min(100% - 34px,620px)}.nav-wrap{min-height:68px}.menu-toggle{display:inline-block}
+      nav{display:none;position:absolute;top:68px;left:0;right:0;padding:18px 24px 22px;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:13px}
+      nav.open{display:flex}.hero{min-height:auto;grid-template-columns:1fr;gap:20px;padding:64px 0 50px}
+      .hero-art{min-height:290px}.orbit{width:260px}.monogram{width:130px;height:130px;font-size:3.2rem}
+      .art-caption{right:4%;bottom:0}section{padding:60px 0}.about-grid{grid-template-columns:1fr;gap:10px}
+      .education-card,.goal{grid-template-columns:1fr;gap:20px}.interest-grid{grid-template-columns:repeat(2,1fr)}
+      .experience-card{grid-template-columns:42px 1fr;padding:20px;gap:12px}
+      .gallery-top{display:block}.gallery-note{margin-top:14px}.gallery-grid{gap:12px}.photo-frame{height:250px}
+      .gallery-caption{padding:13px}.footer-inner{flex-direction:column;gap:4px}
     }
-    a { color: inherit; }
-    .shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(247, 244, 238, .94);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(222, 215, 204, .8);
-    }
-    .nav-wrap {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      text-decoration: none;
-      color: var(--plum);
-      font-size: .78rem;
-      font-weight: 700;
-      letter-spacing: .13em;
-      white-space: nowrap;
-    }
-    .brand-mark {
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--line);
-      background: var(--white);
-      font: 1.2rem var(--serif);
-      letter-spacing: 0;
-    }
-    nav { display: flex; align-items: center; gap: 26px; }
-    nav a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: .88rem;
-      transition: color .2s ease;
-    }
-    nav a:hover, nav a:focus-visible { color: var(--plum); }
-    .menu-toggle {
-      display: none;
-      border: 1px solid var(--line);
-      background: var(--white);
-      color: var(--plum);
-      padding: 9px 12px;
-      font: inherit;
-      cursor: pointer;
-    }
-
-    .hero {
-      min-height: 680px;
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
-      align-items: center;
-      gap: 72px;
-      padding-top: 80px;
-      padding-bottom: 90px;
-    }
-    .eyebrow {
-      color: var(--gold);
-      font-size: .72rem;
-      font-weight: 800;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      margin: 0 0 18px;
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(3.2rem, 7vw, 6.4rem);
-      line-height: .99;
-      letter-spacing: -.065em;
-      font-weight: 750;
-    }
-    h1 span { color: var(--sage); }
-    .hero-rule {
-      width: 78px;
-      height: 2px;
-      background: var(--gold);
-      margin: 32px 0 26px;
-    }
-    .hero-copy {
-      max-width: 620px;
-      color: var(--muted);
-      font-size: clamp(1rem, 1.6vw, 1.16rem);
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 34px; }
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 0 22px;
-      background: var(--plum);
-      color: var(--white);
-      text-decoration: none;
-      font-size: .88rem;
-      font-weight: 700;
-      border: 1px solid var(--plum);
-      transition: transform .2s ease, background .2s ease;
-    }
-    .button:hover { transform: translateY(-2px); background: #403341; }
-    .button.secondary { background: transparent; color: var(--plum); }
-    .button.secondary:hover { background: var(--white); }
-
-    .hero-art {
-      min-height: 420px;
-      position: relative;
-      display: grid;
-      place-items: center;
-    }
-    .orbit {
-      width: min(360px, 100%);
-      aspect-ratio: 1;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      position: relative;
-    }
-    .orbit::before, .orbit::after {
-      content: "";
-      position: absolute;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-    }
-    .orbit::before { inset: 26px; }
-    .orbit::after { inset: 55px; border-color: rgba(183, 155, 106, .55); }
-    .monogram {
-      width: 178px;
-      height: 178px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--soft);
-      color: var(--plum);
-      font: 4.5rem var(--serif);
-      position: relative;
-      z-index: 1;
-      box-shadow: var(--shadow);
-    }
-    .art-caption {
-      position: absolute;
-      bottom: 10px;
-      right: 0;
-      color: var(--sage);
-      font-size: .68rem;
-      font-weight: 800;
-      letter-spacing: .16em;
-      text-align: right;
-    }
-
-    section { padding: 92px 0; }
-    .section-head { max-width: 700px; margin-bottom: 34px; }
-    .section-head h2 {
-      margin: 0;
-      color: var(--ink);
-      font-size: clamp(2.2rem, 4.5vw, 3.5rem);
-      line-height: 1.08;
-      letter-spacing: -.05em;
-    }
-    .section-intro { color: var(--muted); max-width: 650px; margin: 18px 0 0; }
-    .about-grid { display: grid; grid-template-columns: .38fr 1fr; gap: 30px; align-items: stretch; }
-    .side-label {
-      color: var(--sage);
-      font-size: .75rem;
-      letter-spacing: .17em;
-      font-weight: 800;
-      padding-top: 28px;
-    }
-    .paper-card {
-      background: var(--white);
-      border: 1px solid var(--line);
-      padding: clamp(26px, 4vw, 48px);
-      box-shadow: var(--shadow);
-    }
-    .paper-card p { margin: 0; color: var(--muted); }
-    .education-card {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 30px;
-    }
-    .info-label {
-      display: block;
-      color: var(--sage);
-      font-size: .68rem;
-      font-weight: 800;
-      letter-spacing: .16em;
-      margin-bottom: 10px;
-    }
-    .education-card h3, .experience-card h3 {
-      color: var(--plum);
-      font-size: 1.12rem;
-      margin: 0 0 7px;
-      line-height: 1.35;
-    }
-    .education-card p, .experience-card p { color: var(--muted); margin: 0; }
-
-    .experience-list { display: grid; gap: 16px; }
-    .experience-card {
-      display: grid;
-      grid-template-columns: 70px 1fr;
-      gap: 20px;
-      background: var(--white);
-      border: 1px solid var(--line);
-      padding: 28px;
-      box-shadow: var(--shadow);
-    }
-    .experience-number {
-      color: var(--gold);
-      font: 2rem var(--serif);
-      line-height: 1;
-      padding-top: 2px;
-    }
-
-    .interest-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-    .interest {
-      min-height: 92px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 16px;
-      background: var(--white);
-      border: 1px solid var(--line);
-      color: var(--plum);
-      font-size: .9rem;
-      transition: transform .2s ease, border-color .2s ease;
-    }
-    .interest:hover { transform: translateY(-3px); border-color: var(--gold); }
-
-    .goal {
-      background: #efede6;
-      border: 1px solid var(--line);
-      padding: clamp(28px, 5vw, 54px);
-      display: grid;
-      grid-template-columns: .7fr 1.3fr;
-      gap: 40px;
-      align-items: center;
-    }
-    .goal blockquote {
-      margin: 0;
-      color: var(--plum);
-      font: italic clamp(1.35rem, 2.5vw, 2rem)/1.35 var(--serif);
-    }
-    .goal p { color: var(--muted); margin: 0; }
-
-    footer {
-      padding: 30px 0 36px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: .78rem;
-      letter-spacing: .06em;
-    }
-    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
-
-    @media (max-width: 760px) {
-      .shell { width: min(100% - 34px, 620px); }
-      .nav-wrap { min-height: 68px; }
-      .menu-toggle { display: inline-block; }
-      nav {
-        display: none;
-        position: absolute;
-        top: 68px;
-        left: 0;
-        right: 0;
-        padding: 18px 24px 22px;
-        background: var(--paper);
-        border-bottom: 1px solid var(--line);
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 15px;
-      }
-      nav.open { display: flex; }
-      .hero {
-        min-height: auto;
-        grid-template-columns: 1fr;
-        gap: 30px;
-        padding-top: 72px;
-        padding-bottom: 60px;
-      }
-      .hero-art { min-height: 310px; }
-      .orbit { width: 280px; }
-      .monogram { width: 140px; height: 140px; font-size: 3.6rem; }
-      .art-caption { right: 6%; bottom: -2px; }
-      section { padding: 66px 0; }
-      .about-grid { grid-template-columns: 1fr; gap: 12px; }
-      .side-label { padding-top: 0; }
-      .education-card, .goal { grid-template-columns: 1fr; gap: 22px; }
-      .interest-grid { grid-template-columns: repeat(2, 1fr); }
-      .experience-card { grid-template-columns: 42px 1fr; padding: 22px; gap: 14px; }
-      .footer-inner { flex-direction: column; gap: 5px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
-    }
+    @media(max-width:420px){.gallery-grid{grid-template-columns:1fr 1fr}.photo-frame{height:205px}.gallery-caption h3{font-size:.94rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
-  <header>
-    <div class="shell nav-wrap">
-      <a class="brand" href="#anasayfa" aria-label="Melikenur Altun ana sayfa">
-        <span class="brand-mark">M/A</span>
-        <span>MELİKENUR ALTUN<br><small style="font-weight:400;letter-spacing:.08em">KİŞİSEL PORTFOLYO</small></span>
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menü</button>
-      <nav id="site-nav" aria-label="Ana menü">
-        <a href="#hakkimda">Hakkımda</a>
-        <a href="#egitim">Eğitim</a>
-        <a href="#deneyimler">Deneyimlerim</a>
-        <a href="#ilgi-alanlari">İlgi Alanlarım</a>
-        <a href="#hedefler">Hedeflerim</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
+<header>
+  <div class="shell nav-wrap">
+    <a class="brand" href="#anasayfa" aria-label="Melikenur Altun ana sayfa"><span class="brand-mark">M/A</span><span>MELİKENUR ALTUN<br><small style="font-weight:400;letter-spacing:.08em">KİŞİSEL PORTFOLYO</small></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menü</button>
+    <nav id="site-nav" aria-label="Ana menü">
+      <a href="#hakkimda">Hakkımda</a><a href="#egitim">Eğitim</a><a href="#deneyimler">Deneyimlerim</a><a href="#galeri">Galeri</a><a href="#ilgi-alanlari">İlgi Alanlarım</a><a href="#hedefler">Hedeflerim</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="shell">
+    <section class="hero" id="anasayfa">
+      <div>
+        <p class="eyebrow">Kişisel Portfolyo / 2026</p>
+        <h1>Merhaba,<br><span>ben Melikenur</span><br>Altun.</h1>
+        <div class="hero-rule"></div>
+        <p class="hero-copy">İnsanları tanımayı, çocuklarla vakit geçirmeyi ve yeni deneyimler kazanmayı seven bir Sosyal Hizmet öğrencisiyim.</p>
+        <div class="hero-actions"><a class="button" href="#hakkimda">Beni Tanıyın</a><a class="button secondary" href="#deneyimler">Deneyimlerimi Görün</a></div>
+      </div>
+      <div class="hero-art" aria-label="Melikenur Altun baş harfleri"><div class="orbit"><div class="monogram">M A</div></div><div class="art-caption">SOSYAL HİZMET &nbsp;•&nbsp; ÇOCUKLAR<br>TİYATRO &nbsp;•&nbsp; GÖNÜLLÜLÜK</div></div>
+    </section>
+    <section id="hakkimda">
+      <div class="about-grid"><div class="side-label">01 / KISACA BEN</div><div><div class="section-head"><h2>Hakkımda</h2></div><div class="paper-card"><p>İnsanlarla iletişim kurmayı, farklı hayat hikâyelerini dinlemeyi ve ihtiyaçları anlamaya çalışmayı önemsiyorum. Sosyal Hizmet alanında eğitim alırken hem akademik bilgilerimi geliştirmeye hem de sahada yeni deneyimler kazanmaya istekliyim. Sorumluluk almayı, ekip içinde çalışmayı ve kendimi yeni alanlarda denemeyi seviyorum.</p></div></div></div>
+    </section>
+    <section id="egitim">
+      <div class="section-head"><p class="section-kicker">02 / ÖĞRENİM HAYATIM</p><h2>Eğitim</h2></div>
+      <div class="paper-card education-card"><div><span class="info-label">EĞİTİM KURUMU</span><h3>İstanbul Sabahattin Zaim Üniversitesi</h3><p>Lisans eğitimi</p></div><div><span class="info-label">PROGRAM</span><h3>Sosyal Hizmet</h3><p>Lisans öğrencisi</p></div></div>
+      <p class="section-intro">Eğitimim boyunca mesleki bilgilerimi geliştirmeye, insanı ve toplumu farklı yönleriyle anlamaya önem veriyorum.</p>
+    </section>
+    <section id="deneyimler">
+      <div class="section-head"><p class="section-kicker">03 / DENEYİMLERİM</p><h2>İlgi duyduğum<br>ve içinde olduğum alanlar</h2></div>
+      <div class="experience-list">
+        <article class="experience-card"><div class="experience-number">01</div><div><h3>Çocuklarla etkinlik ve tiyatro</h3><p>Çocuk tiyatrosu, animasyon ve palyaçoluk etkinliklerinde yer aldım. Yüz boyama ve çocuklarla iletişim kurma gibi etkinliklerde deneyim kazandım.</p></div></article>
+        <article class="experience-card"><div class="experience-number">02</div><div><h3>Gönüllülük ve sosyal sorumluluk</h3><p>Topluma katkı sunan çalışmalara ilgi duyuyorum. Gönüllülük faaliyetlerinde yer almayı ve ihtiyaç sahibi insanlara destek olmayı değerli buluyorum.</p></div></article>
+        <article class="experience-card"><div class="experience-number">03</div><div><h3>İletişim ve ekip çalışması</h3><p>İletişim kurma, ekip içinde uyum sağlama ve farklı ortamlara adapte olma becerilerimi geliştirmeye önem veriyorum.</p></div></article>
+      </div>
+    </section>
+  </div>
+  <section class="gallery-section" id="galeri">
     <div class="shell">
-      <section class="hero" id="anasayfa">
-        <div>
-          <p class="eyebrow">Kişisel Portfolyo / 2026</p>
-          <h1>Merhaba,<br><span>ben Melikenur</span><br>Altun.</h1>
-          <div class="hero-rule"></div>
-          <p class="hero-copy">İnsanları tanımayı, çocuklarla vakit geçirmeyi ve yeni deneyimler kazanmayı seven bir Sosyal Hizmet öğrencisiyim.</p>
-          <div class="hero-actions">
-            <a class="button" href="#hakkimda">Beni Tanıyın</a>
-            <a class="button secondary" href="#deneyimler">Deneyimlerimi Görün</a>
-          </div>
-        </div>
-        <div class="hero-art" aria-label="Melikenur Altun baş harfleri">
-          <div class="orbit"><div class="monogram">M A</div></div>
-          <div class="art-caption">SOSYAL HİZMET &nbsp;•&nbsp; ÇOCUKLAR<br> TİYATRO &nbsp;•&nbsp; GÖNÜLLÜLÜK</div>
-        </div>
-      </section>
-
-      <section id="hakkimda">
-        <div class="about-grid">
-          <div class="side-label">01 / KISACA BEN</div>
-          <div>
-            <div class="section-head"><h2>Hakkımda</h2></div>
-            <div class="paper-card">
-              <p>İnsanlarla iletişim kurmayı, farklı hayat hikâyelerini dinlemeyi ve ihtiyaçları anlamaya çalışmayı önemsiyorum. Sosyal Hizmet alanında eğitim alırken hem akademik bilgilerimi geliştirmeye hem de sahada yeni deneyimler kazanmaya istekliyim. Sorumluluk almayı, ekip içinde çalışmayı ve kendimi yeni alanlarda denemeyi seviyorum.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="egitim">
-        <div class="section-head">
-          <p class="eyebrow">02 / ÖĞRENİM HAYATIM</p>
-          <h2>Eğitim</h2>
-        </div>
-        <div class="paper-card education-card">
-          <div>
-            <span class="info-label">EĞİTİM KURUMU</span>
-            <h3>İstanbul Sabahattin Zaim Üniversitesi</h3>
-            <p>Lisans eğitimi</p>
-          </div>
-          <div>
-            <span class="info-label">PROGRAM</span>
-            <h3>Sosyal Hizmet</h3>
-            <p>Lisans öğrencisi</p>
-          </div>
-        </div>
-        <p class="section-intro">Eğitimim boyunca mesleki bilgilerimi geliştirmeye, insanı ve toplumu farklı yönleriyle anlamaya önem veriyorum.</p>
-      </section>
-
-      <section id="deneyimler">
-        <div class="section-head">
-          <p class="eyebrow">03 / DENEYİMLERİM</p>
-          <h2>İlgi duyduğum<br>ve içinde olduğum alanlar</h2>
-        </div>
-        <div class="experience-list">
-          <article class="experience-card">
-            <div class="experience-number">01</div>
-            <div><h3>Çocuklarla etkinlik ve tiyatro</h3><p>Çocuk tiyatrosu, animasyon ve palyaçoluk etkinliklerinde yer aldım. Yüz boyama ve çocuklarla iletişim kurma gibi etkinliklerde deneyim kazandım.</p></div>
-          </article>
-          <article class="experience-card">
-            <div class="experience-number">02</div>
-            <div><h3>Gönüllülük ve sosyal sorumluluk</h3><p>Topluma katkı sunan çalışmalara ilgi duyuyorum. Gönüllülük faaliyetlerinde yer almayı ve ihtiyaç sahibi insanlara destek olmayı değerli buluyorum.</p></div>
-          </article>
-          <article class="experience-card">
-            <div class="experience-number">03</div>
-            <div><h3>İletişim ve ekip çalışması</h3><p>İletişim kurma, ekip içinde uyum sağlama ve farklı ortamlara adapte olma becerilerimi geliştirmeye önem veriyorum.</p></div>
-          </article>
-        </div>
-      </section>
-
-      <section id="ilgi-alanlari">
-        <div class="section-head">
-          <p class="eyebrow">04 / BENİM İÇİN ÖNEMLİ OLANLAR</p>
-          <h2>İlgi alanlarım</h2>
-        </div>
-        <div class="interest-grid">
-          <div class="interest">Sosyal hizmet</div>
-          <div class="interest">Çocuklarla etkinlikler</div>
-          <div class="interest">Tiyatro ve sahne</div>
-          <div class="interest">Gönüllülük çalışmaları</div>
-          <div class="interest">İnsan ilişkileri</div>
-          <div class="interest">Kişisel gelişim</div>
-          <div class="interest">Spor ve hareket</div>
-          <div class="interest">Yeni bilgiler öğrenmek</div>
-        </div>
-      </section>
-
-      <section id="hedefler">
-        <div class="section-head">
-          <p class="eyebrow">05 / HEDEFLERİM</p>
-          <h2>Kendimi geliştirmeye<br>devam etmek</h2>
-        </div>
-        <div class="goal">
-          <p>Eğitimim boyunca öğrendiklerimi gerçek yaşam deneyimleriyle birleştirmek, çocuklarla ve farklı ihtiyaçları olan bireylerle çalışabileceğim alanlarda kendimi geliştirmek istiyorum. Yeni şeyler öğrenmeye, sorumluluk almaya ve faydalı işler üretmeye açığım.</p>
-          <blockquote>“İnsanlara dokunan küçük bir katkının bile değerli olduğuna inanıyorum.”</blockquote>
-        </div>
-      </section>
+      <div class="gallery-top"><div class="section-head"><p class="section-kicker">04 / SAHNEDEN KARELER</p><h2>Tiyatro ve çocuklarla<br>etkinlikler</h2></div><p class="gallery-note">Tiyatro gösterileri, çocuk etkinlikleri, animasyon ve sahne deneyimlerimden seçilmiş anılar.</p></div>
+      <div class="gallery-grid">
+        <article class="gallery-item"><button type="button" class="photo-open" aria-label="Sahne deneyimi fotoğrafını büyüt"><div class="photo-frame"><img src="IMG_2195.jpeg" alt="Tiyatro gösterisinde sahne deneyimi" loading="lazy"></div><div class="gallery-caption"><span>TİYATRO</span><h3>Sahne Deneyimi</h3></div></button></article>
+        <article class="gallery-item"><button type="button" class="photo-open" aria-label="Kostüm ve canlandırma fotoğrafını büyüt"><div class="photo-frame"><img src="IMG_2194.jpeg" alt="Geleneksel kostümlerle canlandırma" loading="lazy"></div><div class="gallery-caption"><span>KÜLTÜREL ETKİNLİK</span><h3>Kostüm ve Canlandırma</h3></div></button></article>
+        <article class="gallery-item"><button type="button" class="photo-open" aria-label="Çocuk tiyatrosu fotoğrafını büyüt"><div class="photo-frame"><img src="IMG_2192.jpeg" alt="Çocuk tiyatrosunda karakter kostümü" loading="lazy"></div><div class="gallery-caption"><span>ÇOCUK TİYATROSU</span><h3>Karakter Canlandırma</h3></div></button></article>
+        <article class="gallery-item"><button type="button" class="photo-open" aria-label="Animasyon fotoğrafını büyüt"><div class="photo-frame"><img src="IMG_2193.jpeg" alt="Palyaço ve animasyon etkinliği" loading="lazy"></div><div class="gallery-caption"><span>ANİMASYON</span><h3>Palyaçoluk ve Eğlence</h3></div></button></article>
+      </div>
     </div>
-  </main>
-
-  <footer>
-    <div class="shell footer-inner">
-      <span>MELİKENUR ALTUN / KİŞİSEL PORTFOLYO</span>
-      <span>© 2026 · Tüm hakları saklıdır.</span>
-    </div>
-  </footer>
-
-  <script>
-    const menuButton = document.querySelector(".menu-toggle");
-    const navigation = document.querySelector("#site-nav");
-    menuButton.addEventListener("click", () => {
-      const isOpen = navigation.classList.toggle("open");
-      menuButton.setAttribute("aria-expanded", String(isOpen));
-    });
-    navigation.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navigation.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
-      });
-    });
-  </script>
+  </section>
+  <div class="shell">
+    <section id="ilgi-alanlari">
+      <div class="section-head"><p class="section-kicker">05 / BENİM İÇİN ÖNEMLİ OLANLAR</p><h2>İlgi alanlarım</h2></div>
+      <div class="interest-grid"><div class="interest">Sosyal hizmet</div><div class="interest">Çocuklarla etkinlikler</div><div class="interest">Tiyatro ve sahne</div><div class="interest">Gönüllülük çalışmaları</div><div class="interest">İnsan ilişkileri</div><div class="interest">Kişisel gelişim</div><div class="interest">Spor ve hareket</div><div class="interest">Yeni bilgiler öğrenmek</div></div>
+    </section>
+    <section id="hedefler">
+      <div class="section-head"><p class="section-kicker">06 / HEDEFLERİM</p><h2>Kendimi geliştirmeye<br>devam etmek</h2></div>
+      <div class="goal"><p>Eğitimim boyunca öğrendiklerimi gerçek yaşam deneyimleriyle birleştirmek, çocuklarla ve farklı ihtiyaçları olan bireylerle çalışabileceğim alanlarda kendimi geliştirmek istiyorum. Yeni şeyler öğrenmeye, sorumluluk almaya ve faydalı işler üretmeye açığım.</p><blockquote>“İnsanlara dokunan küçük bir katkının bile değerli olduğuna inanıyorum.”</blockquote></div>
+    </section>
+  </div>
+</main>
+<footer><div class="shell footer-inner"><span>MELİKENUR ALTUN / KİŞİSEL PORTFOLYO</span><span>© 2026 · Tüm hakları saklıdır.</span></div></footer>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotoğraf görüntüleyici"><button type="button" id="lightbox-close" aria-label="Kapat">×</button><img id="lightbox-image" src="" alt=""></div>
+<script>
+  const menuButton=document.querySelector(".menu-toggle");
+  const navigation=document.querySelector("#site-nav");
+  menuButton.addEventListener("click",()=>{const opened=navigation.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(opened));});
+  navigation.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{navigation.classList.remove("open");menuButton.setAttribute("aria-expanded","false");}));
+  const lightbox=document.querySelector("#lightbox"), lightboxImage=document.querySelector("#lightbox-image");
+  document.querySelectorAll(".photo-open").forEach(button=>button.addEventListener("click",()=>{const img=button.querySelector("img");lightboxImage.src=img.src;lightboxImage.alt=img.alt;lightbox.classList.add("open");document.body.style.overflow="hidden";}));
+  function closeLightbox(){lightbox.classList.remove("open");lightboxImage.src="";document.body.style.overflow="";}
+  document.querySelector("#lightbox-close").addEventListener("click",closeLightbox);
+  lightbox.addEventListener("click",event=>{if(event.target===lightbox)closeLightbox();});
+  document.addEventListener("keydown",event=>{if(event.key==="Escape")closeLightbox();});
+</script>
 </body>
 </html>
-<div class="theater-gallery">
-
-    <div class="gallery-header">
-        <span class="gallery-label">SAHNEDEN KARELER</span>
-        <h3>Tiyatro ve Çocuklarla Etkinlikler</h3>
-        <p>
-            Tiyatro gösterileri, çocuk etkinlikleri,
-            animasyon ve sahne deneyimlerimden güzel anılar.
-        </p>
-    </div>
-
-    <div class="gallery-grid">
-
-        <div class="gallery-item">
-            <img src="IMG_2195.jpeg" alt="Tiyatro gösterisi">
-            <div class="gallery-caption">
-                <span>TİYATRO</span>
-                <h4>Sahne Deneyimi</h4>
-            </div>
-        </div>
-
-        <div class="gallery-item">
-            <img src="IMG_2194.jpeg" alt="Geleneksel kostüm etkinliği">
-            <div class="gallery-caption">
-                <span>KÜLTÜREL ETKİNLİK</span>
-                <h4>Kostüm ve Canlandırma</h4>
-            </div>
-        </div>
-
-        <div class="gallery-item">
-            <img src="IMG_2193.jpeg" alt="Palyaço etkinliği">
-            <div class="gallery-caption">
-                <span>ANİMASYON</span>
-                <h4>Palyaçoluk ve Eğlence</h4>
-            </div>
-        </div>
-
-        <div class="gallery-item">
-            <img src="IMG_2192.jpeg" alt="Çocuk tiyatrosu kostümleri">
-            <div class="gallery-caption">
-                <span>ÇOCUK ETKİNLİKLERİ</span>
-                <h4>Karakter Canlandırma</h4>
-            </div>
-        </div>
-
-    </div>
-</div>
